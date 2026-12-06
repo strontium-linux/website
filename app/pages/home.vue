@@ -150,6 +150,9 @@ useSeoMeta({
 }
 
 .hero-img {
+	min-width: 50%;
+	max-width: 100%;
+	height: auto;
 	border-radius: 32px;
 }
 
