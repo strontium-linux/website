@@ -2,6 +2,8 @@
 useSeoMeta({
 	title: 'Strontium Home',
 });
+
+const dialogOpen = ref<boolean>(false);
 </script>
 
 <template>
@@ -13,15 +15,10 @@ useSeoMeta({
 					<span style="color: var(--md-sys-color-on-surface)">built for</span> Smart Home
 					Devices
 				</h1>
-				<m3e-button
-					variant="filled"
-					size="large"
-					href="https://strontium-builds.ingstudios.dev/latest/strontium-home.iso"
-					target="_blank"
-				>
+				<m3e-button variant="filled" size="large" @click="dialogOpen = true">
 					<!-- eslint-disable-next-line vue/no-deprecated-slot-attribute -->
 					<Icon slot="icon" name="material-symbols:download-rounded" />
-					Download ISO
+					Download
 				</m3e-button>
 				<m3e-button
 					variant="text"
@@ -42,15 +39,10 @@ useSeoMeta({
 				<span style="color: var(--md-sys-color-on-surface)">built for</span> Smart Home
 				Devices
 			</h1>
-			<m3e-button
-				variant="filled"
-				size="large"
-				href="https://strontium-builds.ingstudios.dev/latest/strontium-home.iso"
-				target="_blank"
-			>
+			<m3e-button variant="filled" size="large" @click="dialogOpen = true">
 				<!-- eslint-disable-next-line vue/no-deprecated-slot-attribute -->
 				<Icon slot="icon" name="material-symbols:download-rounded" />
-				Download ISO
+				Download
 			</m3e-button>
 			<m3e-button
 				variant="text"
@@ -95,6 +87,8 @@ useSeoMeta({
 				wallpapers.
 			</p>
 		</div>
+
+		<DownloadDialog :open="dialogOpen" @closed="dialogOpen = false" />
 	</div>
 </template>
 
